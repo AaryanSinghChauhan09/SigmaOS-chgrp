@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-chgrp"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "chgrp(1)-compatible group ownership changer"
+upstream = []
+
+[contract]
+provides = ["chgrp"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "Maintained"
