@@ -24,3 +24,7 @@ cargo fmt --check
 ## Component notes
 
 - chgrp(1)-compatible group ownership changer
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-chgrp-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
