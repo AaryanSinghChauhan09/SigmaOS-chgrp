@@ -1,6 +1,6 @@
 ---
 name: sigmaos-chgrp-maintenance
-description: Maintain SigmaOS-chgrp (system): chgrp(1)-compatible group ownership changer
+description: "Maintain SigmaOS-chgrp (system): chgrp(1)-compatible group ownership changer"
 ---
 
 # SigmaOS-chgrp Maintenance & Parity Skill
