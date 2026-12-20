@@ -39,7 +39,10 @@ fn group_spec_numeric_name_and_invalid() {
         _ => panic!("expected Ok(GID_NONE)"),
     }
     // Overflow and junk rejected.
-    assert!(matches!(parse_group(b"99999999999999999999"), GroupSpec::Invalid));
+    assert!(matches!(
+        parse_group(b"99999999999999999999"),
+        GroupSpec::Invalid
+    ));
     assert!(matches!(parse_group(b"12x"), GroupSpec::Invalid));
 }
 
@@ -144,7 +147,10 @@ fn nonroot_chgrp_to_other_group_fails() {
     assert_same("eperm-v", &["-v", "root", "tree/f1"]);
     assert_same("eperm-rec", &["-R", "root", "tree"]);
     assert_same("eperm-h", &["-h", "root", "tree/link"]);
-    assert_same("eperm-deref", &["--dereference", "-R", "-H", "root", "tree"]);
+    assert_same(
+        "eperm-deref",
+        &["--dereference", "-R", "-H", "root", "tree"],
+    );
 }
 
 #[test]
@@ -184,7 +190,10 @@ fn recursive_edge_cases() {
     assert_same("quiet", &["-f", "root", "tree/f1"]);
     assert_same("ref", &["--reference=tree/f1", "tree/sub/f2"]);
     assert_same("ref-missing", &["--reference=nosuch", "tree/f1"]);
-    assert_same("from-not-an-option", &["--from=root:root", "root", "tree/f1"]);
+    assert_same(
+        "from-not-an-option",
+        &["--from=root:root", "root", "tree/f1"],
+    );
 }
 
 #[test]

@@ -23,7 +23,22 @@ cargo fmt --check
 
 ## Component notes
 
-- chgrp(1)-compatible group ownership changer
+- chgrp(1)-compatible group changer — shares the chown-core engine
+  with SigmaOS-chown (same fts-equivalent walker, RCH_status
+  restricted_chown, verbose describe_change, preserve-root failsafe).
+- Faithful port of GNU coreutils chgrp.c + chown-core.c: getopt_long
+  "HLPRcfhv" (no --from), -H/-L/-P traversal, --dereference/
+  --no-dereference, --reference, -R/-c/-f/-v/-h.
+- parse_group: getgrnam then base-10 xstrtoumax whole-string <=
+  GID_T_MAX; empty spec -> gid -1 (no change); "invalid group" uses
+  locale quote().
+- src/lib.rs is a copy of the SigmaOS-chown engine plus parse_group;
+  NSS via libc (same precedent as SigmaOS-id); unsafe confined to
+  src/lib.rs.
+- Known divergence: same GNU uninitialized-memory uid quirk as chown
+  on dangling-symlink verbose output.
+- Differential contract: stdout/stderr/exit + resulting tree group
+  ownership byte-identical to GNU chgrp 9.4.
 
 ## Repository Skill
 

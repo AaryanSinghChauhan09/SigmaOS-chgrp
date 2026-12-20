@@ -9,8 +9,8 @@
 #![forbid(unsafe_code)]
 
 use sigmaos_chgrp::{
-    chown_files, errno_str, gid_to_name, lc_messages_is_en, parse_group, GroupSpec, quote_locale, quoteaf,
-    stat_full, ChownOpts, V_CHANGES_ONLY, V_HIGH, V_OFF,
+    chown_files, errno_str, gid_to_name, lc_messages_is_en, parse_group, quote_locale, quoteaf,
+    stat_full, ChownOpts, GroupSpec, V_CHANGES_ONLY, V_HIGH, V_OFF,
 };
 use std::env;
 use std::io::Write;
@@ -458,14 +458,10 @@ fn main() -> ExitCode {
     }
 
     let ok = chown_files(
-        &operands,
-        bit_flags,
-        GID_NONE, // uid = (uid_t)-1
-        gid,
-        GID_NONE, // required_uid = (uid_t)-1
+        &operands, bit_flags, GID_NONE, // uid = (uid_t)-1
+        gid, GID_NONE, // required_uid = (uid_t)-1
         GID_NONE, // required_gid = (gid_t)-1
-        &chopt,
-        &pr,
+        &chopt, &pr,
     );
     ExitCode::from(if ok { 0 } else { 1 })
 }
