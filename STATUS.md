@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  chgrp
+- Provides:  `chgrp`
 depends_on = 
 
 maturity
