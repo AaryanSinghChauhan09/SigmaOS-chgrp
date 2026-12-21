@@ -4,7 +4,7 @@ chgrp(1)-compatible group ownership changer
 
 ## Overview
 
-`SigmaOS-chgrp` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-chgrp` — chgrp(1)-compatible group ownership changer. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
