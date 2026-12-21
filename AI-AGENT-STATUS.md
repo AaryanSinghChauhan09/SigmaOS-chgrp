@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~2243 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** feat: port chgrp to faithful GNU coreutils 9.4 implementation (2026-12-20)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
+- **Working tree:** clean
 
 ## Connection status
 
