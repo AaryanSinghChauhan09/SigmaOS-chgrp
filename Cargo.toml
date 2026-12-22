@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS chgrp — change file group"
+description = "chgrp(1)-compatible group ownership changer"
 license = "GPL-3.0-or-later"
 publish = false
 
